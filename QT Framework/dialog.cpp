@@ -4,7 +4,7 @@
 #include "ui_dialog.h"
 #include <QSerialPortInfo>
 #include <QSerialPort>
-\
+
 
 
 Dialog::Dialog(QWidget *parent)
