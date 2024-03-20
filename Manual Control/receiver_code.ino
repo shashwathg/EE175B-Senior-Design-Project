@@ -44,9 +44,6 @@ void setup() {
   lora_software_serial.write("AT+ADDRESS=9\r\n");
   delay(1000);
 
-  lora_software_serial.write("AT+BAND=915000000\r\n");
-  delay(1000);
-
   lora_software_serial.write("AT+NETWORKID=10\r\n");
   delay(1000);
  
