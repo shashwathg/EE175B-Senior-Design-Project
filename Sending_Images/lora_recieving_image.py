@@ -44,7 +44,7 @@ while True:
 
                 for image_row in range(0, int(height_of_image)):
                     for image_column in range(0, int(width_of_image)):
-                        if single_pixel != rgb_vals_recieved_length:
+                        if single_pixel < rgb_vals_recieved_length:
                             red_color, green_color, blue_color = rgb_vals_recieved[single_pixel]
                             image_greyscaled = convert_to_greyscale(red_color, green_color, blue_color)
                             image_construction.putpixel((image_column, image_row), image_greyscaled)
