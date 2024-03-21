@@ -4,7 +4,6 @@ SoftwareSerial lora_software_serial(12, 13);
 
 int baud_transmission_rate = 9600;
 
-
 float distance_between_sensor;
 float duration_of_sensor;
 int pin_echo = 13;
@@ -19,6 +18,14 @@ int in4 = 7;
 int enB = 6;
 
 int set_distance = 100;
+
+void intitialize_lora_connection(String command_initialization){
+  lora_software_serial.println(command_initialization);
+  while(lora_software_serial.available()){
+        Serial.write(lora_software_serial.read());
+      }
+  delay(1000);
+}
 
 void setup() {
   lora_software_serial.begin(baud_transmission_rate);
@@ -40,24 +47,21 @@ void setup() {
   digitalWrite(in4, LOW);
   digitalWrite(enA, 100);
   digitalWrite(enB, 100);
-
-  lora_software_serial.write("AT+ADDRESS=9\r\n");
-  delay(1000);
-
-  lora_software_serial.write("AT+NETWORKID=10\r\n");
-  delay(1000);
  
+  intitialize_lora_connection("AT+ADDRESS=9\r\n");
+  intitialize_lora_connection("AT+NETWORKID=10\r\n");
+  
 }
 
 
 
+
 void loop() {
+  while (lora_software_serial.available()){
+    if (lora_software_serial.available()){
+      char message_from_transcieving_lora = char(lora_software_serial.read());
 
-    if (Serial.available()) 
-    {
-        char message_from_transcieving_lora = Serial.read();
-
-        if (message_from_transcieving_lora == 'm')
+      if (message_from_transcieving_lora == 'm')
         {
             if (message_from_transcieving_lora == 'l') 
             {
@@ -77,7 +81,7 @@ void loop() {
             }
         }
 
-        else if (message_from_transcieving_lora == 'a')
+      else if (message_from_transcieving_lora == 'a')
         {
             digitalWrite(pin_trigger, LOW);
             delayMicroseconds(2);
@@ -102,11 +106,10 @@ void loop() {
                 stopMoving();
             }
         }
-            }
 
-        }
-
-
+    }
+  }
+}
 
 void forward(){
   digitalWrite(in1, HIGH); 
