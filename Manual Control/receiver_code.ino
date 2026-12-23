@@ -50,11 +50,7 @@ void setup() {
  
   intitialize_lora_connection("AT+ADDRESS=9\r\n");
   intitialize_lora_connection("AT+NETWORKID=10\r\n");
-  
 }
-
-
-
 
 void loop() {
   while (lora_software_serial.available()){
@@ -106,7 +102,6 @@ void loop() {
                 stopMoving();
             }
         }
-
     }
   }
 }
@@ -129,7 +124,6 @@ void backwards(){
   digitalWrite(enA, 75);
   digitalWrite(enB, 75);
   delay(1000);
-
 }
 
 void left(){
@@ -140,7 +134,6 @@ void left(){
   digitalWrite(enA, 50);
   digitalWrite(enB, 50);
   delay(250);
-
 }
 
 void right(){
@@ -151,7 +144,6 @@ void right(){
   digitalWrite(enA, 50);
   digitalWrite(enB, 50);
   delay(250);
-
 }
 
 void stopMoving(){
